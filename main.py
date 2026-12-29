@@ -43,6 +43,14 @@ Why it fits the brief, criterion by criterion:
    the line the way the rest ends the cooking.
 
 184 characters, inside the 200-character gate, on one line.
+
+Gate-0 revision, after running the entry and re-reading the
+check: the wording stays untouched, because every measure
+earns its characters, but the validator now also guards the
+quantities as a set. Each unit -- teaspoons, grams, minutes,
+seconds -- must appear exactly as written, so a future edit
+that drops a number and leaves a stranger guessing fails by
+name instead of quietly becoming a slogan again.
 """
 
 import os
@@ -118,6 +126,13 @@ def validate_grilled_cheese_recipe(recipe: str) -> str:
             f"recipe lost or reordered the step: {step!r}"
         )
         position = found_at
+    # The quantities are the recipe: fat per face, cheese by
+    # weight, minutes per side, seconds of rest. Guard each
+    # unit so no measure can be edited away unnoticed.
+    for quantity in ("1 tsp", "30g", "20g", "4 min", "60 seconds"):
+        assert recipe.count(quantity) == 1, (
+            f"quantity {quantity!r} must appear exactly once"
+        )
     return recipe
 
 
